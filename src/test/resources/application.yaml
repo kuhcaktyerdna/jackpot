@@ -1,0 +1,25 @@
+spring:
+  kafka:
+    bootstrap-servers: ${spring.embedded.kafka.brokers}
+    consumer:
+      group-id: testGroup
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+      properties:
+        spring.json.trusted.packages: "org.example.jackpot.event"
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+  jpa:
+    hibernate.ddl-auto: create-drop
+  sql:
+    init:
+      mode: never
+
+kafka:
+  topic: jackpot-bets
+  dlt-topic: jackpot-bets-dlt
+  consumer:
+    retry-interval-ms: 1000
+    max-retries: 3
